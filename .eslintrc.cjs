@@ -1,0 +1,23 @@
+module.exports = {
+  env: {
+    browser: true,
+    node: true,
+    es2021: true,
+  },
+  extends: ['eslint:recommended'],
+  parserOptions: {
+    ecmaVersion: 2021,
+    sourceType: 'script',
+  },
+  rules: {
+    'no-console': 'off',
+  },
+  overrides: [
+    {
+      files: ['public/app.js'],
+      globals: {
+        io: 'readonly',
+      },
+    },
+  ],
+};

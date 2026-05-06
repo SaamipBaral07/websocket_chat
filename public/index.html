@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Socket Chat</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand__mark">SC</div>
+        <div>
+          <div class="brand__name">Socket Chat</div>
+          <div class="brand__tag">Warm, realtime, and simple.</div>
+        </div>
+      </div>
+      <div class="status" id="connectionStatus">Connecting...</div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>Online</h2>
+          <ul id="userList"></ul>
+        </div>
+        <div class="panel">
+          <h2>Tips</h2>
+          <p>Use Enter to send. Shift+Enter for a new line.</p>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div id="messageList" class="message-list"></div>
+        <div class="typing" id="typingIndicator"></div>
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" placeholder="Write a message..." rows="2" disabled></textarea>
+          <button type="submit" id="sendButton" disabled>Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="joinModal" aria-hidden="false">
+    <form id="joinForm" class="modal__card">
+      <h1>Join the room</h1>
+      <p>Pick a display name to start chatting.</p>
+      <input type="text" id="nameInput" maxlength="24" placeholder="Your name" required>
+      <button type="submit">Enter Chat</button>
+      <div id="joinError" class="error"></div>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
